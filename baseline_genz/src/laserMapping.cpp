@@ -733,7 +733,6 @@ void h_share_model(state_ikfom &s, esekfom::dyn_share_datastruct<double> &ekfom_
     }
     double plane_weight = (double)effct_feat_num / (effct_feat_num + ptp_feat_num);
     double point_weight = (double)ptp_feat_num / (effct_feat_num + ptp_feat_num);
-    std::cout << "effct_feat_num: " << effct_feat_num << " ptp_feat_num: " << ptp_feat_num << " plane_weight: " << plane_weight << " point_weight: " << point_weight << std::endl;
 
     if (effct_feat_num < 1)
     {

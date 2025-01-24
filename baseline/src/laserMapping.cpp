@@ -730,7 +730,7 @@ void h_share_model(state_ikfom &s, esekfom::dyn_share_datastruct<double> &ekfom_
     Eigen::MatrixXd normals_ = Eigen::MatrixXd::Zero(effct_feat_num, 3);
     for (int i = 0; i < effct_feat_num; i++)
     {
-        normals_.row(i) << corr_normvect->points[i].x, corr_normvect->points[i].y, corr_normvect->points[i].z;
+        normals_.row(i) << corr_normvect->points[i].x * std::exp(-effective_variances[i]), corr_normvect->points[i].y * std::exp(-effective_variances[i]), corr_normvect->points[i].z * std::exp(-effective_variances[i]);
     }
     Eigen::BDCSVD<Eigen::MatrixXd> svd(normals_, Eigen::ComputeThinU | Eigen::ComputeThinV);
     localizability_out = svd.singularValues();

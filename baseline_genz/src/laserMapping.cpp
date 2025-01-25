@@ -803,7 +803,8 @@ void h_share_model(state_ikfom &s, esekfom::dyn_share_datastruct<double> &ekfom_
         point_crossmat<<SKEW_SYM_MATRX(point_this);
 
         /*** calculate the Measuremnt Jacobian matrix H ***/
-        M3D A(point_crossmat * s.rot.conjugate());
+        M3D A(s.rot * point_crossmat);
+        A = -A;
         {
             ekfom_data.h_x.block<1, 12>(effct_feat_num + 3*i,0) << 1.0, 0.0, 0.0, A(0,0), A(0,1), A(0,2), 0.0, 0.0, 0.0, 0.0, 0.0, 0.0;
             ekfom_data.h_x.block<1, 12>(effct_feat_num + 3*i + 1,0) << 0.0, 1.0, 0.0, A(1,0), A(1,1), A(1,2), 0.0, 0.0, 0.0, 0.0, 0.0, 0.0;
